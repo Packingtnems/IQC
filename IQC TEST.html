@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÁO CÁO KIỂM TRA VẬT TƯ ĐẦU VÀO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* GIỮ NGUYÊN TOÀN BỘ CSS CŨ CỦA BẠN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            margin-bottom: 3px;
+            letter-spacing: 1px;
+        }
+        
+        .header h2 {
+            font-size: 14px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .doc-info {
+            background: #e8eaf6;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: flex-end;
+            border-bottom: 2px solid #3f51b5;
+            font-weight: bold;
+            color: #1a237e;
+            font-size: 12px;
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .form-section h3 {
+            color: #1a237e;
+            margin-bottom: 12px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3f51b5;
+        }
+        
+        .form-section h3 small {
+            font-size: 11px;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        
+        .form-group {
+            margin-bottom: 10px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 3px;
+            color: #333;
+            font-weight: 500;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        
+        .form-group label small {
+            font-weight: normal;
+            color: #666;
+            font-size: 10px;
+            text-transform: none;
+            margin-left: 5px;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 2px rgba(26, 35, 126, 0.1);
+        }
+        
+        .inspection-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 11px;
+        }
+        
+        .inspection-table th {
+            background: #1a237e;
+            color: white;
+            padding: 8px 3px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #3f51b5;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        
+        .inspection-table td {
+            border: 1px solid #ccc;
+            padding: 6px 3px;
+            vertical-align: top;
+        }
+        
+        .inspection-table .item-main {
+            background: #f5f5f5;
+            font-weight: bold;
+            color: #1a237e;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+        
+        .inspection-table .item-content {
+            font-size: 9px;
+            line-height: 1.2;
+            color: #333;
+        }
+        
+        .inspection-table .item-content small {
+            display: block;
+            color: #666;
+            font-size: 8px;
+            font-style: italic;
+            margin-top: 2px;
+        }
+        
+        .inspection-table .item-badge {
+            display: inline-block;
+            background: #ff6f00;
+            color: white;
+            padding: 2px 4px;
+            border-radius: 8px;
+            font-size: 8px;
+            margin-left: 2px;
+        }
+        
+        .col-stt { width: 30px; }
+        .col-items { width: 120px; }
+        .col-standard { width: 150px; }
+        .col-actual { width: 450px; }
+        .col-judge { width: 45px; }
+        .col-method { width: 80px; }
+        .col-conclusion { width: 50px; }
+        
+        .actual-cell {
+            text-align: center;
+            vertical-align: top;
+            padding: 15px !important;
+            background: #f8f9fa;
+        }
+        
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .image-count {
+            background: #1a237e;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .image-item {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .preview-grid-small {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .image-item-small {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .image-item-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 20px;
+            height: 20px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 10;
+            border: 1px solid white;
+        }
+        
+        .remove-image:hover {
+            background: #e74c3c;
+            transform: scale(1.1);
+        }
+        
+        .image-upload {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background: #f0f7ff;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 5px;
+        }
+        
+        .image-upload:hover {
+            border-color: #1a237e;
+            background: #e8eaf6;
+        }
+        
+        .image-upload i {
+            font-size: 32px;
+            color: #3498db;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .image-upload p {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        
+        .image-upload small {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        
+        .spec-table th {
+            background: #3f51b5;
+            color: white;
+            padding: 6px;
+            font-weight: 500;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+        
+        .spec-table td {
+            padding: 4px;
+            border: 1px solid #ddd;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .spec-table input, .spec-table select {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 10px;
+            text-align: center;
+        }
+        
+        .spec-table input:focus, .spec-table select:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 2px rgba(26, 35, 126, 0.1);
+        }
+        
+        .btn-add-row {
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .btn-add-row:hover {
+            background: #45a049;
+        }
+        
+        .btn-remove-row {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 0 auto;
+        }
+        
+        .btn-remove-row:hover {
+            background: #da190b;
+        }
+        
+        .btn-remove-row:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .datasheet-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 0;
+        }
+        
+        .datasheet-section h4 {
+            color: #1a237e;
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+        
+        .signature-box {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .signature-box h4 {
+            color: #1a237e;
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .signature-name {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .signature-canvas-container {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            margin-bottom: 10px;
+        }
+        
+        .signature-canvas {
+            width: 100%;
+            height: 120px;
+            display: block;
+            cursor: crosshair;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .signature-preview {
+            min-height: 80px;
+            border: 1px dashed #1a237e;
+            border-radius: 4px;
+            background: white;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        
+        .signature-preview img {
+            max-width: 100%;
+            max-height: 80px;
+            object-fit: contain;
+        }
+        
+        .signature-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .btn-signature {
+            flex: 1;
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-signature-clear {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-signature-save {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-signature-upload {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .btn-signature:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .conclusion-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .conclusion-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-pdf {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-pdf:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+        
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+        }
+        
+        .status-bar {
+            background: #f5f5f5;
+            padding: 10px 15px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 11px;
+        }
+
+        /* THÊM CSS CHO PHẦN XUẤT PDF */
+        .static-value {
+            display: none;
+            padding: 6px 8px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 32px;
+            font-size: 12px;
+        }
+        
+        .table-static {
+            display: none;
+            padding: 4px;
+            text-align: center;
+            font-size: 10px;
+        }
+        
+        @media print {
+            .hide-on-export, .btn, .btn-add-row, .btn-remove-row, 
+            .image-upload, .signature-actions, .button-group, 
+            .status-bar, .signature-canvas-container, .remove-image {
+                display: none !important;
+            }
+            
+            .static-value {
+                display: block !important;
+            }
+            
+            .table-static {
+                display: block !important;
+            }
+            
+            input, select, textarea, button {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .form-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BÁO CÁO KIỂM TRA VẬT TƯ ĐẦU VÀO</h1>
+            <h2>INSPECTION REPORT FOR INCOMING MATERIAL</h2>
+        </div>
+        
+        <div class="doc-info">
+            Mã văn bản / Document No. : TNEMS-QA-F-010
+        </div>
+        
+        <!-- 1. THÔNG TIN CHUNG -->
+        <div class="form-section">
+            <h3>📋 THÔNG TIN CHUNG / GENERAL INFORMATION</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Mã vật tư <small>Part code - TN code</small></label>
+                    <input type="text" id="ma_vat_tu" value="TN0101-100068 - NRC06F1801TRF" class="hide-on-export">
+                    <div class="static-value" id="ma_vat_tu_static">TN0101-100068 - NRC06F1801TRF</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nhà cung cấp <small>Supplier</small></label>
+                    <input type="text" id="nha_cung_cap" value="CÔNG TY TNHH ABC" class="hide-on-export">
+                    <div class="static-value" id="nha_cung_cap_static">CÔNG TY TNHH ABC</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nhà sản xuất <small>Manufacturer</small></label>
+                    <input type="text" id="nha_san_xuat" value="SAMSUNG ELECTRONICS" class="hide-on-export">
+                    <div class="static-value" id="nha_san_xuat_static">SAMSUNG ELECTRONICS</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Số lượng <small>Quantity</small></label>
+                    <input type="number" id="so_luong" value="5000" class="hide-on-export">
+                    <div class="static-value" id="so_luong_static">5000</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>RoHS</label>
+                    <select id="rohs" class="hide-on-export">
+                        <option value="Yes" selected>Yes (Đạt)</option>
+                        <option value="No">No (Không đạt)</option>
+                    </select>
+                    <div class="static-value" id="rohs_static">Yes (Đạt)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Ngày kiểm tra <small>Inspection date</small></label>
+                    <input type="date" id="ngay_kiem_tra" value="2026-02-28" class="hide-on-export">
+                    <div class="static-value" id="ngay_kiem_tra_static">2026-02-28</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Ngày niêm phong <small>Sealed bag date</small></label>
+                    <input type="date" id="ngay_niem_phong" value="2026-02-28" class="hide-on-export">
+                    <div class="static-value" id="ngay_niem_phong_static">2026-02-28</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>DATE CODE</label>
+                    <input type="text" id="date_code" value="2423" class="hide-on-export">
+                    <div class="static-value" id="date_code_static">2423</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>UID</label>
+                    <input type="text" id="uid" value="UID202601201481717" class="hide-on-export">
+                    <div class="static-value" id="uid_static">UID202601201481717</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Số lô <small>Batch / Lot No.</small></label>
+                    <input type="text" id="so_lo" value="LOT-2401-001" class="hide-on-export">
+                    <div class="static-value" id="so_lo_static">LOT-2401-001</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2. KẾT QUẢ KIỂM TRA -->
+        <div class="form-section">
+            <h3>🔍 KẾT QUẢ KIỂM TRA / INSPECTION RESULTS</h3>
+            
+            <table class="inspection-table">
+                <thead>
+                    <tr>
+                        <th class="col-stt">STT<br>No.</th>
+                        <th class="col-items">Hạng mục<br>Items</th>
+                        <th class="col-standard">Tiêu chuẩn<br>Standard</th>
+                        <th class="col-actual">Thực tế (Hình ảnh)<br>Actual (Images)</th>
+                        <th class="col-judge">Đánh giá<br>Judge</th>
+                        <th class="col-method">Phương pháp<br>Method</th>
+                        <th class="col-conclusion">Kết luận<br>Conclusion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Mục 1: Đóng gói -->
+                    <tr>
+                        <td rowspan="3" style="text-align:center; vertical-align:middle; background:#f5f5f5; font-weight:bold;">1</td>
+                        <td rowspan="3" class="item-main">
+                            Đóng gói<br>Packaging 
+                            <span class="item-badge">Reel</span>
+                        </td>
+                        <td class="item-content">
+                            Không hư hỏng, móp méo<br>
+                            <small>No damage, deformation</small>
+                        </td>
+                        <td rowspan="3" class="actual-cell">
+                            <div class="image-gallery">
+                                <div class="gallery-header">
+                                    <span class="image-count" id="packaging-count">0 ảnh</span>
+                                </div>
+                                <div id="packaging-preview" class="preview-grid"></div>
+                                <div class="image-upload" id="packaging-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Nhấn để tải lên hình ảnh đóng gói</p>
+                                    <small>Có thể upload nhiều ảnh</small>
+                                </div>
+                                <input type="file" id="packaging-input" accept="image/*" multiple class="hidden">
+                            </div>
+                        </td>
+                        <td>
+                            <select id="p1_judge_1" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p1_judge_1_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p1_method_1" value="Mắt thường" class="hide-on-export">
+                            <div class="table-static" id="p1_method_1_static">Mắt thường</div>
+                        </td>
+                        <td>
+                            <select id="p1_conclusion_1" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p1_conclusion_1_static">PASS</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="item-content">
+                            Không ướt, ẩm mốc, dính dầu<br>
+                            <small>No wet, moldy, oily</small>
+                        </td>
+                        <td>
+                            <select id="p1_judge_2" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p1_judge_2_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p1_method_2" value="Mắt thường" class="hide-on-export">
+                            <div class="table-static" id="p1_method_2_static">Mắt thường</div>
+                        </td>
+                        <td>
+                            <select id="p1_conclusion_2" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p1_conclusion_2_static">PASS</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="item-content">
+                            Không dấu hiệu cạy mở<br>
+                            <small>No tampering signs</small>
+                        </td>
+                        <td>
+                            <select id="p1_judge_3" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p1_judge_3_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p1_method_3" value="Mắt thường" class="hide-on-export">
+                            <div class="table-static" id="p1_method_3_static">Mắt thường</div>
+                        </td>
+                        <td>
+                            <select id="p1_conclusion_3" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p1_conclusion_3_static">PASS</div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Mục 2: Nhãn -->
+                    <tr>
+                        <td rowspan="3" style="text-align:center; vertical-align:middle; background:#f5f5f5; font-weight:bold;">2</td>
+                        <td rowspan="3" class="item-main">
+                            Nhãn<br>Label 
+                            <span class="item-badge">Visual</span>
+                        </td>
+                        <td class="item-content">
+                            Nhãn không rách, hư hỏng<br>
+                            <small>Label not torn</small>
+                        </td>
+                        <td rowspan="3" class="actual-cell">
+                            <div class="image-gallery">
+                                <div class="gallery-header">
+                                    <span class="image-count" id="label-count">0 ảnh</span>
+                                </div>
+                                <div id="label-preview" class="preview-grid"></div>
+                                <div class="image-upload" id="label-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Nhấn để tải lên hình ảnh nhãn</p>
+                                    <small>Có thể upload nhiều ảnh</small>
+                                </div>
+                                <input type="file" id="label-input" accept="image/*" multiple class="hidden">
+                            </div>
+                        </td>
+                        <td>
+                            <select id="p2_judge_1" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p2_judge_1_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p2_method_1" value="Mắt thường" class="hide-on-export">
+                            <div class="table-static" id="p2_method_1_static">Mắt thường</div>
+                        </td>
+                        <td>
+                            <select id="p2_conclusion_1" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p2_conclusion_1_static">PASS</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="item-content">
+                            Đầy đủ thông tin<br>
+                            <small>Complete info</small>
+                        </td>
+                        <td>
+                            <select id="p2_judge_2" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p2_judge_2_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p2_method_2" value="Mắt thường" class="hide-on-export">
+                            <div class="table-static" id="p2_method_2_static">Mắt thường</div>
+                        </td>
+                        <td>
+                            <select id="p2_conclusion_2" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p2_conclusion_2_static">PASS</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="item-content">
+                            Có nhãn TN và NCC<br>
+                            <small>TN & supplier labels</small>
+                        </td>
+                        <td>
+                            <select id="p2_judge_3" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p2_judge_3_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p2_method_3" value="Kính hiển vi" class="hide-on-export">
+                            <div class="table-static" id="p2_method_3_static">Kính hiển vi</div>
+                        </td>
+                        <td>
+                            <select id="p2_conclusion_3" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p2_conclusion_3_static">PASS</div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Mục 3: Ngoại quan -->
+                    <tr>
+                        <td rowspan="2" style="text-align:center; vertical-align:middle; background:#f5f5f5; font-weight:bold;">3</td>
+                        <td rowspan="2" class="item-main">
+                            Ngoại quan<br>Visual 
+                            <span class="item-badge">AQL 315</span>
+                        </td>
+                        <td class="item-content">
+                            Hình dạng, màu sắc đúng<br>
+                            <small>Correct shape, color</small>
+                        </td>
+                        <td rowspan="2" class="actual-cell">
+                            <div class="image-gallery">
+                                <div class="gallery-header">
+                                    <span class="image-count" id="visual-count">0 ảnh</span>
+                                </div>
+                                <div id="visual-preview" class="preview-grid"></div>
+                                <div class="image-upload" id="visual-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Nhấn để tải lên hình ảnh ngoại quan</p>
+                                    <small>Có thể upload nhiều ảnh</small>
+                                </div>
+                                <input type="file" id="visual-input" accept="image/*" multiple class="hidden">
+                            </div>
+                        </td>
+                        <td>
+                            <select id="p3_judge_1" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p3_judge_1_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p3_method_1" value="Kính hiển vi" class="hide-on-export">
+                            <div class="table-static" id="p3_method_1_static">Kính hiển vi</div>
+                        </td>
+                        <td>
+                            <select id="p3_conclusion_1" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p3_conclusion_1_static">PASS</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="item-content">
+                            Bề mặt không nứt, gãy<br>
+                            <small>No cracks, breaks</small>
+                        </td>
+                        <td>
+                            <select id="p3_judge_2" class="hide-on-export">
+                                <option value="OK" selected>OK</option>
+                                <option value="NG">NG</option>
+                            </select>
+                            <div class="table-static" id="p3_judge_2_static">OK</div>
+                        </td>
+                        <td>
+                            <input type="text" id="p3_method_2" value="Mắt thường" class="hide-on-export">
+                            <div class="table-static" id="p3_method_2_static">Mắt thường</div>
+                        </td>
+                        <td>
+                            <select id="p3_conclusion_2" class="hide-on-export">
+                                <option value="PASS" selected>PASS</option>
+                                <option value="FAIL">FAIL</option>
+                            </select>
+                            <div class="table-static" id="p3_conclusion_2_static">PASS</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 3. DATASHEET -->
+        <div class="form-section">
+            <h3>📄 DATASHEET / BẢNG DỮ LIỆU</h3>
+            
+            <div class="datasheet-section">
+                <h4>
+                    <i class="fas fa-file-pdf" style="color: #e74c3c;"></i> 
+                    Tải lên Datasheet / Upload Datasheet
+                </h4>
+                
+                <div class="image-gallery">
+                    <div class="gallery-header">
+                        <span class="image-count" id="datasheet-count">0 ảnh</span>
+                        <span style="font-size: 11px; color: #666;">
+                            <i class="fas fa-info-circle"></i> Kích thước nhỏ - 3 ảnh mỗi hàng
+                        </span>
+                    </div>
+                    <div id="datasheet-preview" class="preview-grid-small"></div>
+                    <div class="image-upload" id="datasheet-upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Nhấn để tải lên hình ảnh Datasheet</p>
+                        <small>Có thể upload nhiều ảnh (JPG, PNG, PDF)</small>
+                    </div>
+                    <input type="file" id="datasheet-input" accept="image/*,.pdf" multiple class="hidden">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 4. THÔNG SỐ KỸ THUẬT -->
+        <div class="form-section">
+            <h3>📊 THÔNG SỐ KỸ THUẬT / SPECIFICATIONS</h3>
+            <small style="display:block; margin-bottom:10px; color:#666;">Tham chiếu / Refer to: Data sheet / Bảng dữ liệu</small>
+            
+            <div style="overflow-x: auto;">
+                <table class="spec-table" id="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Đặc tính<br>Properties</th>
+                            <th>Tiêu chuẩn<br>Standard</th>
+                            <th>Max</th>
+                            <th>Min</th>
+                            <th>n1</th>
+                            <th>n2</th>
+                            <th>n3</th>
+                            <th>n4</th>
+                            <th>n5</th>
+                            <th>Kết luận<br>Conclusion</th>
+                            <th style="width: 40px;">&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tbody id="spec-tbody">
+                        <!-- Dữ liệu mẫu -->
+                        <tr>
+                            <td><input type="text" class="spec-property hide-on-export" value="Dài / Length (mm)"><div class="table-static" id="spec1_property">Dài / Length (mm)</div></td>
+                            <td><input type="text" class="spec-std hide-on-export" value="3.2 ± 0.1"><div class="table-static" id="spec1_std">3.2 ± 0.1</div></td>
+                            <td><input type="number" class="spec-max hide-on-export" value="3.3" step="0.1"><div class="table-static" id="spec1_max">3.3</div></td>
+                            <td><input type="number" class="spec-min hide-on-export" value="3.1" step="0.1"><div class="table-static" id="spec1_min">3.1</div></td>
+                            <td><input type="number" class="spec-n1 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n1">3.2</div></td>
+                            <td><input type="number" class="spec-n2 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n2">3.2</div></td>
+                            <td><input type="number" class="spec-n3 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n3">3.2</div></td>
+                            <td><input type="number" class="spec-n4 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n4">3.2</div></td>
+                            <td><input type="number" class="spec-n5 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n5">3.2</div></td>
+                            <td>
+                                <select class="spec-conclusion hide-on-export">
+                                    <option value="">--</option>
+                                    <option value="OK" selected>OK</option>
+                                    <option value="NG">NG</option>
+                                </select>
+                                <div class="table-static" id="spec1_conclusion">OK</div>
+                            </td>
+                            <td>
+                                <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="spec-property hide-on-export" value="Rộng / Width (mm)"><div class="table-static" id="spec2_property">Rộng / Width (mm)</div></td>
+                            <td><input type="text" class="spec-std hide-on-export" value="1.6 ± 0.1"><div class="table-static" id="spec2_std">1.6 ± 0.1</div></td>
+                            <td><input type="number" class="spec-max hide-on-export" value="1.7" step="0.1"><div class="table-static" id="spec2_max">1.7</div></td>
+                            <td><input type="number" class="spec-min hide-on-export" value="1.5" step="0.1"><div class="table-static" id="spec2_min">1.5</div></td>
+                            <td><input type="number" class="spec-n1 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n1">1.6</div></td>
+                            <td><input type="number" class="spec-n2 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n2">1.6</div></td>
+                            <td><input type="number" class="spec-n3 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n3">1.6</div></td>
+                            <td><input type="number" class="spec-n4 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n4">1.6</div></td>
+                            <td><input type="number" class="spec-n5 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n5">1.6</div></td>
+                            <td>
+                                <select class="spec-conclusion hide-on-export">
+                                    <option value="">--</option>
+                                    <option value="OK" selected>OK</option>
+                                    <option value="NG">NG</option>
+                                </select>
+                                <div class="table-static" id="spec2_conclusion">OK</div>
+                            </td>
+                            <td>
+                                <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="spec-property hide-on-export" value="Cao / Height (mm)"><div class="table-static" id="spec3_property">Cao / Height (mm)</div></td>
+                            <td><input type="text" class="spec-std hide-on-export" value="0.8 ± 0.05"><div class="table-static" id="spec3_std">0.8 ± 0.05</div></td>
+                            <td><input type="number" class="spec-max hide-on-export" value="0.85" step="0.05"><div class="table-static" id="spec3_max">0.85</div></td>
+                            <td><input type="number" class="spec-min hide-on-export" value="0.75" step="0.05"><div class="table-static" id="spec3_min">0.75</div></td>
+                            <td><input type="number" class="spec-n1 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n1">0.8</div></td>
+                            <td><input type="number" class="spec-n2 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n2">0.8</div></td>
+                            <td><input type="number" class="spec-n3 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n3">0.8</div></td>
+                            <td><input type="number" class="spec-n4 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n4">0.8</div></td>
+                            <td><input type="number" class="spec-n5 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n5">0.8</div></td>
+                            <td>
+                                <select class="spec-conclusion hide-on-export">
+                                    <option value="">--</option>
+                                    <option value="OK" selected>OK</option>
+                                    <option value="NG">NG</option>
+                                </select>
+                                <div class="table-static" id="spec3_conclusion">OK</div>
+                            </td>
+                            <td>
+                                <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="spec-property hide-on-export" value="Giá trị / Value (kΩ)"><div class="table-static" id="spec4_property">Giá trị / Value (kΩ)</div></td>
+                            <td><input type="text" class="spec-std hide-on-export" value="18 ± 5%"><div class="table-static" id="spec4_std">18 ± 5%</div></td>
+                            <td><input type="number" class="spec-max hide-on-export" value="18.9" step="0.1"><div class="table-static" id="spec4_max">18.9</div></td>
+                            <td><input type="number" class="spec-min hide-on-export" value="17.1" step="0.1"><div class="table-static" id="spec4_min">17.1</div></td>
+                            <td><input type="number" class="spec-n1 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n1">18.0</div></td>
+                            <td><input type="number" class="spec-n2 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n2">18.0</div></td>
+                            <td><input type="number" class="spec-n3 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n3">18.0</div></td>
+                            <td><input type="number" class="spec-n4 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n4">18.0</div></td>
+                            <td><input type="number" class="spec-n5 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n5">18.0</div></td>
+                            <td>
+                                <select class="spec-conclusion hide-on-export">
+                                    <option value="">--</option>
+                                    <option value="OK" selected>OK</option>
+                                    <option value="NG">NG</option>
+                                </select>
+                                <div class="table-static" id="spec4_conclusion">OK</div>
+                            </td>
+                            <td>
+                                <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <button class="btn-add-row" onclick="addSpecRow()">
+                <i class="fas fa-plus"></i> Thêm dòng đặc tính
+            </button>
+        </div>
+        
+        <!-- 5. KẾT LUẬN CHUNG -->
+        <div class="form-section">
+            <h3>📌 KẾT LUẬN / CONCLUSION</h3>
+            <div class="conclusion-box">
+                <div class="conclusion-option">
+                    <input type="radio" name="final_conclusion" id="acc" value="ACC" checked class="hide-on-export">
+                    <label for="acc">ACC (Đạt / Accepted)</label>
+                </div>
+                <div class="conclusion-option">
+                    <input type="radio" name="final_conclusion" id="rej" value="REJ" class="hide-on-export">
+                    <label for="rej">REJ (Không đạt / Rejected)</label>
+                </div>
+                <div class="conclusion-option">
+                    <input type="radio" name="final_conclusion" id="concession" value="CONCESSION" class="hide-on-export">
+                    <label for="concession">CONCESSION (Chấp thuận / Concession)</label>
+                </div>
+            </div>
+            <div class="static-value" id="final_conclusion_static">ACC (Đạt / Accepted)</div>
+        </div>
+        
+        <!-- 6. CHỮ KÝ -->
+        <div class="form-section">
+            <h3>👤 CHỮ KÝ / SIGNATURE</h3>
+            
+            <div class="signature-section">
+                <!-- Chữ ký người kiểm tra -->
+                <div class="signature-box">
+                    <h4><i class="fas fa-pen"></i> Người kiểm tra / Inspector</h4>
+                    
+                    <input type="text" class="signature-name hide-on-export" id="inspector-name" placeholder="Họ tên người kiểm tra" value="Nguyễn Thị Thanh Mỹ">
+                    <div class="static-value" id="inspector-name-static">Nguyễn Thị Thanh Mỹ</div>
+                    
+                    <div class="signature-canvas-container">
+                        <canvas id="inspector-signature-canvas" class="signature-canvas" width="400" height="120"></canvas>
+                    </div>
+                    
+                    <div class="signature-preview" id="inspector-signature-preview">
+                        <span style="color: #999; font-size: 11px;">Chưa có chữ ký</span>
+                    </div>
+                    
+                    <div class="signature-actions">
+                        <button class="btn-signature btn-signature-clear" onclick="clearSignature('inspector')">
+                            <i class="fas fa-eraser"></i> Xóa
+                        </button>
+                        <button class="btn-signature btn-signature-save" onclick="saveSignature('inspector')">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                        <button class="btn-signature btn-signature-upload" onclick="document.getElementById('inspector-signature-upload').click()">
+                            <i class="fas fa-upload"></i> Tải ảnh
+                        </button>
+                        <input type="file" id="inspector-signature-upload" accept="image/*" class="hidden" onchange="uploadSignature('inspector', this)">
+                    </div>
+                    
+                    <input type="hidden" id="inspector-signature-data">
+                    <div class="static-value" id="inspector-signature-static" style="height:100px; display:none;"></div>
+                </div>
+                
+                <!-- Chữ ký người xem xét -->
+                <div class="signature-box">
+                    <h4><i class="fas fa-pen"></i> Người xem xét / Reviewer</h4>
+                    
+                    <input type="text" class="signature-name hide-on-export" id="reviewer-name" placeholder="Họ tên người xem xét" value="Trà Thị Tuyết Trang">
+                    <div class="static-value" id="reviewer-name-static">Trà Thị Tuyết Trang</div>
+                    
+                    <div class="signature-canvas-container">
+                        <canvas id="reviewer-signature-canvas" class="signature-canvas" width="400" height="120"></canvas>
+                    </div>
+                    
+                    <div class="signature-preview" id="reviewer-signature-preview">
+                        <span style="color: #999; font-size: 11px;">Chưa có chữ ký</span>
+                    </div>
+                    
+                    <div class="signature-actions">
+                        <button class="btn-signature btn-signature-clear" onclick="clearSignature('reviewer')">
+                            <i class="fas fa-eraser"></i> Xóa
+                        </button>
+                        <button class="btn-signature btn-signature-save" onclick="saveSignature('reviewer')">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                        <button class="btn-signature btn-signature-upload" onclick="document.getElementById('reviewer-signature-upload').click()">
+                            <i class="fas fa-upload"></i> Tải ảnh
+                        </button>
+                        <input type="file" id="reviewer-signature-upload" accept="image/*" class="hidden" onchange="uploadSignature('reviewer', this)">
+                    </div>
+                    
+                    <input type="hidden" id="reviewer-signature-data">
+                    <div class="static-value" id="reviewer-signature-static" style="height:100px; display:none;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NÚT XUẤT PDF -->
+        <div class="button-group">
+            <button class="btn btn-pdf" onclick="exportToPDF()">
+                <i class="fas fa-file-pdf"></i> XUẤT PDF / EXPORT PDF
+            </button>
+            <button class="btn btn-reset" onclick="resetForm()">
+                <i class="fas fa-undo-alt"></i> RESET
+            </button>
+        </div>
+        
+        <div class="status-bar" id="status-bar">
+            <span>✅ Sẵn sàng / Ready to input</span>
+        </div>
+    </div>
+
+    <script>
+        // Biến lưu trữ chữ ký
+        let signatures = {
+            inspector: null,
+            reviewer: null
+        };
+        
+        // Đối tượng canvas context
+        let canvasContexts = {
+            inspector: null,
+            reviewer: null
+        };
+        
+        // Trạng thái vẽ
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        
+        // Hàm cập nhật số lượng ảnh
+        function updateImageCount(containerId, countId) {
+            const container = document.getElementById(containerId);
+            const countElement = document.getElementById(countId);
+            const count = container.children.length;
+            countElement.textContent = count + ' ảnh';
+            return count;
+        }
+        
+        // Hàm xử lý upload ảnh
+        function setupImageUpload(uploadId, inputId, previewId, countId, isSmall = false) {
+            const uploadBtn = document.getElementById(uploadId);
+            const fileInput = document.getElementById(inputId);
+            const previewContainer = document.getElementById(previewId);
+            
+            uploadBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                const files = Array.from(this.files);
+                
+                files.forEach(file => {
+                    if (!file.type.startsWith('image/')) return;
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const imageItem = document.createElement('div');
+                        imageItem.className = isSmall ? 'image-item-small' : 'image-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        
+                        const removeBtn = document.createElement('span');
+                        removeBtn.className = 'remove-image';
+                        removeBtn.innerHTML = '×';
+                        removeBtn.onclick = function() {
+                            imageItem.remove();
+                            updateImageCount(previewId, countId);
+                            updateStatus('🗑️ Đã xóa ảnh');
+                        };
+                        
+                        imageItem.appendChild(img);
+                        imageItem.appendChild(removeBtn);
+                        previewContainer.appendChild(imageItem);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                });
+                
+                updateImageCount(previewId, countId);
+                updateStatus(`✅ Đã tải lên ${files.length} ảnh`);
+                this.value = '';
+            });
+            
+            // Hỗ trợ kéo thả
+            uploadBtn.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadBtn.style.borderColor = '#1a237e';
+                uploadBtn.style.background = '#e8eaf6';
+            });
+            
+            uploadBtn.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadBtn.style.borderColor = '#3498db';
+                uploadBtn.style.background = '#f0f7ff';
+            });
+            
+            uploadBtn.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadBtn.style.borderColor = '#3498db';
+                uploadBtn.style.background = '#f0f7ff';
+                
+                const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+                
+                files.forEach(file => {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const imageItem = document.createElement('div');
+                        imageItem.className = isSmall ? 'image-item-small' : 'image-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        
+                        const removeBtn = document.createElement('span');
+                        removeBtn.className = 'remove-image';
+                        removeBtn.innerHTML = '×';
+                        removeBtn.onclick = function() {
+                            imageItem.remove();
+                            updateImageCount(previewId, countId);
+                            updateStatus('🗑️ Đã xóa ảnh');
+                        };
+                        
+                        imageItem.appendChild(img);
+                        imageItem.appendChild(removeBtn);
+                        previewContainer.appendChild(imageItem);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                });
+                
+                updateImageCount(previewId, countId);
+                updateStatus(`✅ Đã tải lên ${files.length} ảnh`);
+            });
+        }
+        
+        // Khởi tạo canvas vẽ chữ ký
+        function initSignatureCanvas(person) {
+            const canvas = document.getElementById(`${person}-signature-canvas`);
+            if (!canvas) return;
+            
+            // Set kích thước canvas
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#1a237e';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            canvasContexts[person] = ctx;
+            
+            // Event listeners cho vẽ
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch events cho mobile
+            canvas.addEventListener('touchstart', handleTouchStart);
+            canvas.addEventListener('touchmove', handleTouchMove);
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+        
+        function startDrawing(e) {
+            e.preventDefault();
+            isDrawing = true;
+            const rect = e.target.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+        }
+        
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            
+            const canvas = e.target;
+            const ctx = canvasContexts[canvas.id.split('-')[0]];
+            if (!ctx) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            
+            lastX = x;
+            lastY = y;
+        }
+        
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = e.target.getBoundingClientRect();
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+            isDrawing = true;
+        }
+        
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (!isDrawing) return;
+            
+            const touch = e.touches[0];
+            const canvas = e.target;
+            const ctx = canvasContexts[canvas.id.split('-')[0]];
+            if (!ctx) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            
+            lastX = x;
+            lastY = y;
+        }
+        
+        function stopDrawing() {
+            isDrawing = false;
+        }
+        
+        // Xóa chữ ký
+        function clearSignature(person) {
+            const canvas = document.getElementById(`${person}-signature-canvas`);
+            const ctx = canvasContexts[person];
+            if (!ctx) return;
+            
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Xóa preview
+            const preview = document.getElementById(`${person}-signature-preview`);
+            preview.innerHTML = '<span style="color: #999; font-size: 11px;">Chưa có chữ ký</span>';
+            
+            // Xóa dữ liệu
+            signatures[person] = null;
+            document.getElementById(`${person}-signature-data`).value = '';
+            
+            updateStatus(`🗑️ Đã xóa chữ ký ${person === 'inspector' ? 'người kiểm tra' : 'người xem xét'}`);
+        }
+        
+        // Lưu chữ ký từ canvas
+        function saveSignature(person) {
+            const canvas = document.getElementById(`${person}-signature-canvas`);
+            const ctx = canvasContexts[person];
+            if (!ctx) return;
+            
+            // Kiểm tra xem canvas có trống không
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imageData.data;
+            let hasDrawing = false;
+            
+            for (let i = 0; i < pixels.length; i += 4) {
+                if (pixels[i] < 255 || pixels[i+1] < 255 || pixels[i+2] < 255) {
+                    hasDrawing = true;
+                    break;
+                }
+            }
+            
+            if (!hasDrawing) {
+                alert('Vui lòng vẽ chữ ký trước khi lưu!');
+                return;
+            }
+            
+            // Lưu dạng base64
+            const signatureData = canvas.toDataURL('image/png');
+            signatures[person] = signatureData;
+            document.getElementById(`${person}-signature-data`).value = signatureData;
+            
+            // Hiển thị preview
+            const preview = document.getElementById(`${person}-signature-preview`);
+            preview.innerHTML = `<img src="${signatureData}" alt="Chữ ký">`;
+            
+            updateStatus(`✅ Đã lưu chữ ký ${person === 'inspector' ? 'người kiểm tra' : 'người xem xét'}`);
+        }
+        
+        // Upload ảnh chữ ký
+        function uploadSignature(person, input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                if (!file.type.startsWith('image/')) {
+                    alert('Vui lòng chọn file ảnh!');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const signatureData = e.target.result;
+                    signatures[person] = signatureData;
+                    document.getElementById(`${person}-signature-data`).value = signatureData;
+                    
+                    // Hiển thị preview
+                    const preview = document.getElementById(`${person}-signature-preview`);
+                    preview.innerHTML = `<img src="${signatureData}" alt="Chữ ký">`;
+                    
+                    // Vẽ lên canvas
+                    const canvas = document.getElementById(`${person}-signature-canvas`);
+                    const ctx = canvasContexts[person];
+                    if (ctx) {
+                        const img = new Image();
+                        img.onload = function() {
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        };
+                        img.src = signatureData;
+                    }
+                    
+                    updateStatus(`✅ Đã tải lên chữ ký ${person === 'inspector' ? 'người kiểm tra' : 'người xem xét'}`);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Hàm thêm dòng mới cho bảng thông số kỹ thuật
+        function addSpecRow() {
+            const tbody = document.getElementById('spec-tbody');
+            
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><input type="text" class="spec-property hide-on-export" value="Đặc tính mới"><div class="table-static" id="spec_new_property">Đặc tính mới</div></td>
+                <td><input type="text" class="spec-std hide-on-export" value=""><div class="table-static" id="spec_new_std"></div></td>
+                <td><input type="number" class="spec-max hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_max"></div></td>
+                <td><input type="number" class="spec-min hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_min"></div></td>
+                <td><input type="number" class="spec-n1 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n1"></div></td>
+                <td><input type="number" class="spec-n2 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n2"></div></td>
+                <td><input type="number" class="spec-n3 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n3"></div></td>
+                <td><input type="number" class="spec-n4 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n4"></div></td>
+                <td><input type="number" class="spec-n5 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n5"></div></td>
+                <td>
+                    <select class="spec-conclusion hide-on-export">
+                        <option value="">--</option>
+                        <option value="OK">OK</option>
+                        <option value="NG">NG</option>
+                    </select>
+                    <div class="table-static" id="spec_new_conclusion"></div>
+                </td>
+                <td>
+                    <button class="btn-remove-row" onclick="removeSpecRow(this)">×</button>
+                </td>
+            `;
+            
+            tbody.appendChild(newRow);
+            
+            updateStatus('✅ Đã thêm dòng đặc tính mới');
+        }
+        
+        // Hàm xóa dòng trong bảng thông số kỹ thuật
+        function removeSpecRow(btn) {
+            const row = btn.closest('tr');
+            const tbody = document.getElementById('spec-tbody');
+            const rows = tbody.getElementsByTagName('tr');
+            
+            // Không cho xóa 4 dòng đầu (dữ liệu mẫu)
+            const rowIndex = Array.from(rows).indexOf(row);
+            if (rowIndex < 4) {
+                alert('Không thể xóa dòng dữ liệu mẫu!');
+                return;
+            }
+            
+            if (confirm('Bạn có chắc muốn xóa dòng này?')) {
+                row.remove();
+                updateStatus('🗑️ Đã xóa dòng đặc tính');
+            }
+        }
+        
+        function resetForm() {
+            if (confirm('Bạn có chắc muốn reset tất cả dữ liệu?')) {
+                location.reload();
+            }
+        }
+        
+        function updateStatus(message) {
+            document.getElementById('status-bar').innerHTML = `<span>✅</span> ${message}`;
+        }
+        
+        // HÀM XUẤT PDF
+        function exportToPDF() {
+            // Cập nhật thông tin chung
+            document.getElementById('ma_vat_tu_static').textContent = document.getElementById('ma_vat_tu').value;
+            document.getElementById('nha_cung_cap_static').textContent = document.getElementById('nha_cung_cap').value;
+            document.getElementById('nha_san_xuat_static').textContent = document.getElementById('nha_san_xuat').value;
+            document.getElementById('so_luong_static').textContent = document.getElementById('so_luong').value;
+            
+            const rohsSelect = document.getElementById('rohs');
+            document.getElementById('rohs_static').textContent = rohsSelect.options[rohsSelect.selectedIndex].text;
+            
+            document.getElementById('ngay_kiem_tra_static').textContent = document.getElementById('ngay_kiem_tra').value;
+            document.getElementById('ngay_niem_phong_static').textContent = document.getElementById('ngay_niem_phong').value;
+            document.getElementById('date_code_static').textContent = document.getElementById('date_code').value;
+            document.getElementById('uid_static').textContent = document.getElementById('uid').value;
+            document.getElementById('so_lo_static').textContent = document.getElementById('so_lo').value;
+            
+            // Cập nhật bảng kiểm tra
+            document.getElementById('p1_judge_1_static').textContent = document.getElementById('p1_judge_1').value;
+            document.getElementById('p1_method_1_static').textContent = document.getElementById('p1_method_1').value;
+            document.getElementById('p1_conclusion_1_static').textContent = document.getElementById('p1_conclusion_1').value;
+            
+            document.getElementById('p1_judge_2_static').textContent = document.getElementById('p1_judge_2').value;
+            document.getElementById('p1_method_2_static').textContent = document.getElementById('p1_method_2').value;
+            document.getElementById('p1_conclusion_2_static').textContent = document.getElementById('p1_conclusion_2').value;
+            
+            document.getElementById('p1_judge_3_static').textContent = document.getElementById('p1_judge_3').value;
+            document.getElementById('p1_method_3_static').textContent = document.getElementById('p1_method_3').value;
+            document.getElementById('p1_conclusion_3_static').textContent = document.getElementById('p1_conclusion_3').value;
+            
+            document.getElementById('p2_judge_1_static').textContent = document.getElementById('p2_judge_1').value;
+            document.getElementById('p2_method_1_static').textContent = document.getElementById('p2_method_1').value;
+            document.getElementById('p2_conclusion_1_static').textContent = document.getElementById('p2_conclusion_1').value;
+            
+            document.getElementById('p2_judge_2_static').textContent = document.getElementById('p2_judge_2').value;
+            document.getElementById('p2_method_2_static').textContent = document.getElementById('p2_method_2').value;
+            document.getElementById('p2_conclusion_2_static').textContent = document.getElementById('p2_conclusion_2').value;
+            
+            document.getElementById('p2_judge_3_static').textContent = document.getElementById('p2_judge_3').value;
+            document.getElementById('p2_method_3_static').textContent = document.getElementById('p2_method_3').value;
+            document.getElementById('p2_conclusion_3_static').textContent = document.getElementById('p2_conclusion_3').value;
+            
+            document.getElementById('p3_judge_1_static').textContent = document.getElementById('p3_judge_1').value;
+            document.getElementById('p3_method_1_static').textContent = document.getElementById('p3_method_1').value;
+            document.getElementById('p3_conclusion_1_static').textContent = document.getElementById('p3_conclusion_1').value;
+            
+            document.getElementById('p3_judge_2_static').textContent = document.getElementById('p3_judge_2').value;
+            document.getElementById('p3_method_2_static').textContent = document.getElementById('p3_method_2').value;
+            document.getElementById('p3_conclusion_2_static').textContent = document.getElementById('p3_conclusion_2').value;
+            
+            // Cập nhật thông số kỹ thuật
+            for (let i = 1; i <= 4; i++) {
+                const row = document.querySelector(`#spec-tbody tr:nth-child(${i})`);
+                if (row) {
+                    document.getElementById(`spec${i}_property`).textContent = row.querySelector('.spec-property').value;
+                    document.getElementById(`spec${i}_std`).textContent = row.querySelector('.spec-std').value;
+                    document.getElementById(`spec${i}_max`).textContent = row.querySelector('.spec-max').value;
+                    document.getElementById(`spec${i}_min`).textContent = row.querySelector('.spec-min').value;
+                    document.getElementById(`spec${i}_n1`).textContent = row.querySelector('.spec-n1').value;
+                    document.getElementById(`spec${i}_n2`).textContent = row.querySelector('.spec-n2').value;
+                    document.getElementById(`spec${i}_n3`).textContent = row.querySelector('.spec-n3').value;
+                    document.getElementById(`spec${i}_n4`).textContent = row.querySelector('.spec-n4').value;
+                    document.getElementById(`spec${i}_n5`).textContent = row.querySelector('.spec-n5').value;
+                    
+                    const conclusionSelect = row.querySelector('.spec-conclusion');
+                    document.getElementById(`spec${i}_conclusion`).textContent = conclusionSelect.options[conclusionSelect.selectedIndex].text;
+                }
+            }
+            
+            // Kết luận
+            const kl = document.querySelector('input[name="final_conclusion"]:checked');
+            let klText = '';
+            if (kl.value === 'ACC') klText = 'ACC (Đạt / Accepted)';
+            else if (kl.value === 'REJ') klText = 'REJ (Không đạt / Rejected)';
+            else klText = 'CONCESSION (Chấp thuận / Concession)';
+            document.getElementById('final_conclusion_static').textContent = klText;
+            
+            // Tên người ký
+            document.getElementById('inspector-name-static').textContent = document.getElementById('inspector-name').value;
+            document.getElementById('reviewer-name-static').textContent = document.getElementById('reviewer-name').value;
+            
+            // Chữ ký
+            if (signatures.inspector) {
+                document.getElementById('inspector-signature-static').innerHTML = `<img src="${signatures.inspector}" style="max-width:100%; max-height:100px;">`;
+                document.getElementById('inspector-signature-static').style.display = 'block';
+            }
+            
+            if (signatures.reviewer) {
+                document.getElementById('reviewer-signature-static').innerHTML = `<img src="${signatures.reviewer}" style="max-width:100%; max-height:100px;">`;
+                document.getElementById('reviewer-signature-static').style.display = 'block';
+            }
+            
+            // In
+            window.print();
+            
+            // Ẩn chữ ký static sau khi in
+            setTimeout(() => {
+                document.getElementById('inspector-signature-static').style.display = 'none';
+                document.getElementById('reviewer-signature-static').style.display = 'none';
+            }, 1000);
+        }
+
+        // Khởi tạo
+        window.onload = function() {
+            // Khởi tạo upload ảnh
+            setupImageUpload('packaging-upload', 'packaging-input', 'packaging-preview', 'packaging-count', false);
+            setupImageUpload('label-upload', 'label-input', 'label-preview', 'label-count', false);
+            setupImageUpload('visual-upload', 'visual-input', 'visual-preview', 'visual-count', false);
+            setupImageUpload('datasheet-upload', 'datasheet-input', 'datasheet-preview', 'datasheet-count', true);
+            
+            // Khởi tạo canvas chữ ký
+            setTimeout(() => {
+                initSignatureCanvas('inspector');
+                initSignatureCanvas('reviewer');
+            }, 100);
+        };
+    </script>
+</body>
+</html>
