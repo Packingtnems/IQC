@@ -6,7 +6,7 @@
     <title>BÁO CÁO KIỂM TRA VẬT TƯ ĐẦU VÀO</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* GIỮ NGUYÊN TOÀN BỘ CSS CŨ CỦA BẠN */
+        /* GIỮ NGUYÊN TOÀN BỘ CSS CŨ CỦA BẠN - copy từ file gốc vào đây */
         * {
             margin: 0;
             padding: 0;
@@ -611,56 +611,44 @@
             font-size: 11px;
         }
 
-        /* THÊM CSS CHO PHẦN XUẤT PDF */
-        .static-value {
-            display: none;
-            padding: 6px 8px;
-            background: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            min-height: 32px;
-            font-size: 12px;
+        /* THÊM CSS CHO NÚT EXPORT HTML */
+        .export-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
         
-        .table-static {
-            display: none;
-            padding: 4px;
+        .export-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .export-btn i {
+            margin-right: 10px;
+        }
+        
+        .note-box {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px;
             text-align: center;
-            font-size: 10px;
-        }
-        
-        @media print {
-            .hide-on-export, .btn, .btn-add-row, .btn-remove-row, 
-            .image-upload, .signature-actions, .button-group, 
-            .status-bar, .signature-canvas-container, .remove-image {
-                display: none !important;
-            }
-            
-            .static-value {
-                display: block !important;
-            }
-            
-            .table-static {
-                display: block !important;
-            }
-            
-            input, select, textarea, button {
-                display: none !important;
-            }
-            
-            body {
-                background: white;
-                padding: 0;
-            }
-            
-            .form-section {
-                page-break-inside: avoid;
-            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- HEADER -->
         <div class="header">
             <h1>BÁO CÁO KIỂM TRA VẬT TƯ ĐẦU VÀO</h1>
             <h2>INSPECTION REPORT FOR INCOMING MATERIAL</h2>
@@ -676,65 +664,55 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>Mã vật tư <small>Part code - TN code</small></label>
-                    <input type="text" id="ma_vat_tu" value="TN0101-100068 - NRC06F1801TRF" class="hide-on-export">
-                    <div class="static-value" id="ma_vat_tu_static">TN0101-100068 - NRC06F1801TRF</div>
+                    <input type="text" id="ma_vat_tu" value="TN0101-100068 - NRC06F1801TRF">
                 </div>
                 
                 <div class="form-group">
                     <label>Nhà cung cấp <small>Supplier</small></label>
-                    <input type="text" id="nha_cung_cap" value="CÔNG TY TNHH ABC" class="hide-on-export">
-                    <div class="static-value" id="nha_cung_cap_static">CÔNG TY TNHH ABC</div>
+                    <input type="text" id="nha_cung_cap" value="CÔNG TY TNHH ABC">
                 </div>
                 
                 <div class="form-group">
                     <label>Nhà sản xuất <small>Manufacturer</small></label>
-                    <input type="text" id="nha_san_xuat" value="SAMSUNG ELECTRONICS" class="hide-on-export">
-                    <div class="static-value" id="nha_san_xuat_static">SAMSUNG ELECTRONICS</div>
+                    <input type="text" id="nha_san_xuat" value="SAMSUNG ELECTRONICS">
                 </div>
                 
                 <div class="form-group">
                     <label>Số lượng <small>Quantity</small></label>
-                    <input type="number" id="so_luong" value="5000" class="hide-on-export">
-                    <div class="static-value" id="so_luong_static">5000</div>
+                    <input type="number" id="so_luong" value="5000">
                 </div>
                 
                 <div class="form-group">
                     <label>RoHS</label>
-                    <select id="rohs" class="hide-on-export">
+                    <select id="rohs">
                         <option value="Yes" selected>Yes (Đạt)</option>
                         <option value="No">No (Không đạt)</option>
                     </select>
-                    <div class="static-value" id="rohs_static">Yes (Đạt)</div>
                 </div>
                 
                 <div class="form-group">
                     <label>Ngày kiểm tra <small>Inspection date</small></label>
-                    <input type="date" id="ngay_kiem_tra" value="2026-02-28" class="hide-on-export">
-                    <div class="static-value" id="ngay_kiem_tra_static">2026-02-28</div>
+                    <input type="date" id="ngay_kiem_tra" value="2026-02-28">
                 </div>
                 
                 <div class="form-group">
                     <label>Ngày niêm phong <small>Sealed bag date</small></label>
-                    <input type="date" id="ngay_niem_phong" value="2026-02-28" class="hide-on-export">
-                    <div class="static-value" id="ngay_niem_phong_static">2026-02-28</div>
+                    <input type="date" id="ngay_niem_phong" value="2026-02-28">
                 </div>
                 
                 <div class="form-group">
                     <label>DATE CODE</label>
-                    <input type="text" id="date_code" value="2423" class="hide-on-export">
-                    <div class="static-value" id="date_code_static">2423</div>
+                    <input type="text" id="date_code" value="2423">
                 </div>
                 
                 <div class="form-group">
                     <label>UID</label>
-                    <input type="text" id="uid" value="UID202601201481717" class="hide-on-export">
-                    <div class="static-value" id="uid_static">UID202601201481717</div>
+                    <input type="text" id="uid" value="UID202601201481717">
                 </div>
                 
                 <div class="form-group">
                     <label>Số lô <small>Batch / Lot No.</small></label>
-                    <input type="text" id="so_lo" value="LOT-2401-001" class="hide-on-export">
-                    <div class="static-value" id="so_lo_static">LOT-2401-001</div>
+                    <input type="text" id="so_lo" value="LOT-2401-001">
                 </div>
             </div>
         </div>
@@ -782,22 +760,19 @@
                             </div>
                         </td>
                         <td>
-                            <select id="p1_judge_1" class="hide-on-export">
+                            <select id="p1_judge_1">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p1_judge_1_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p1_method_1" value="Mắt thường" class="hide-on-export">
-                            <div class="table-static" id="p1_method_1_static">Mắt thường</div>
+                            <input type="text" id="p1_method_1" value="Mắt thường">
                         </td>
                         <td>
-                            <select id="p1_conclusion_1" class="hide-on-export">
+                            <select id="p1_conclusion_1">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p1_conclusion_1_static">PASS</div>
                         </td>
                     </tr>
                     <tr>
@@ -806,22 +781,19 @@
                             <small>No wet, moldy, oily</small>
                         </td>
                         <td>
-                            <select id="p1_judge_2" class="hide-on-export">
+                            <select id="p1_judge_2">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p1_judge_2_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p1_method_2" value="Mắt thường" class="hide-on-export">
-                            <div class="table-static" id="p1_method_2_static">Mắt thường</div>
+                            <input type="text" id="p1_method_2" value="Mắt thường">
                         </td>
                         <td>
-                            <select id="p1_conclusion_2" class="hide-on-export">
+                            <select id="p1_conclusion_2">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p1_conclusion_2_static">PASS</div>
                         </td>
                     </tr>
                     <tr>
@@ -830,22 +802,19 @@
                             <small>No tampering signs</small>
                         </td>
                         <td>
-                            <select id="p1_judge_3" class="hide-on-export">
+                            <select id="p1_judge_3">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p1_judge_3_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p1_method_3" value="Mắt thường" class="hide-on-export">
-                            <div class="table-static" id="p1_method_3_static">Mắt thường</div>
+                            <input type="text" id="p1_method_3" value="Mắt thường">
                         </td>
                         <td>
-                            <select id="p1_conclusion_3" class="hide-on-export">
+                            <select id="p1_conclusion_3">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p1_conclusion_3_static">PASS</div>
                         </td>
                     </tr>
                     
@@ -875,22 +844,19 @@
                             </div>
                         </td>
                         <td>
-                            <select id="p2_judge_1" class="hide-on-export">
+                            <select id="p2_judge_1">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p2_judge_1_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p2_method_1" value="Mắt thường" class="hide-on-export">
-                            <div class="table-static" id="p2_method_1_static">Mắt thường</div>
+                            <input type="text" id="p2_method_1" value="Mắt thường">
                         </td>
                         <td>
-                            <select id="p2_conclusion_1" class="hide-on-export">
+                            <select id="p2_conclusion_1">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p2_conclusion_1_static">PASS</div>
                         </td>
                     </tr>
                     <tr>
@@ -899,22 +865,19 @@
                             <small>Complete info</small>
                         </td>
                         <td>
-                            <select id="p2_judge_2" class="hide-on-export">
+                            <select id="p2_judge_2">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p2_judge_2_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p2_method_2" value="Mắt thường" class="hide-on-export">
-                            <div class="table-static" id="p2_method_2_static">Mắt thường</div>
+                            <input type="text" id="p2_method_2" value="Mắt thường">
                         </td>
                         <td>
-                            <select id="p2_conclusion_2" class="hide-on-export">
+                            <select id="p2_conclusion_2">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p2_conclusion_2_static">PASS</div>
                         </td>
                     </tr>
                     <tr>
@@ -923,22 +886,19 @@
                             <small>TN & supplier labels</small>
                         </td>
                         <td>
-                            <select id="p2_judge_3" class="hide-on-export">
+                            <select id="p2_judge_3">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p2_judge_3_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p2_method_3" value="Kính hiển vi" class="hide-on-export">
-                            <div class="table-static" id="p2_method_3_static">Kính hiển vi</div>
+                            <input type="text" id="p2_method_3" value="Kính hiển vi">
                         </td>
                         <td>
-                            <select id="p2_conclusion_3" class="hide-on-export">
+                            <select id="p2_conclusion_3">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p2_conclusion_3_static">PASS</div>
                         </td>
                     </tr>
                     
@@ -968,22 +928,19 @@
                             </div>
                         </td>
                         <td>
-                            <select id="p3_judge_1" class="hide-on-export">
+                            <select id="p3_judge_1">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p3_judge_1_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p3_method_1" value="Kính hiển vi" class="hide-on-export">
-                            <div class="table-static" id="p3_method_1_static">Kính hiển vi</div>
+                            <input type="text" id="p3_method_1" value="Kính hiển vi">
                         </td>
                         <td>
-                            <select id="p3_conclusion_1" class="hide-on-export">
+                            <select id="p3_conclusion_1">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p3_conclusion_1_static">PASS</div>
                         </td>
                     </tr>
                     <tr>
@@ -992,22 +949,19 @@
                             <small>No cracks, breaks</small>
                         </td>
                         <td>
-                            <select id="p3_judge_2" class="hide-on-export">
+                            <select id="p3_judge_2">
                                 <option value="OK" selected>OK</option>
                                 <option value="NG">NG</option>
                             </select>
-                            <div class="table-static" id="p3_judge_2_static">OK</div>
                         </td>
                         <td>
-                            <input type="text" id="p3_method_2" value="Mắt thường" class="hide-on-export">
-                            <div class="table-static" id="p3_method_2_static">Mắt thường</div>
+                            <input type="text" id="p3_method_2" value="Mắt thường">
                         </td>
                         <td>
-                            <select id="p3_conclusion_2" class="hide-on-export">
+                            <select id="p3_conclusion_2">
                                 <option value="PASS" selected>PASS</option>
                                 <option value="FAIL">FAIL</option>
                             </select>
-                            <div class="table-static" id="p3_conclusion_2_static">PASS</div>
                         </td>
                     </tr>
                 </tbody>
@@ -1067,88 +1021,84 @@
                     <tbody id="spec-tbody">
                         <!-- Dữ liệu mẫu -->
                         <tr>
-                            <td><input type="text" class="spec-property hide-on-export" value="Dài / Length (mm)"><div class="table-static" id="spec1_property">Dài / Length (mm)</div></td>
-                            <td><input type="text" class="spec-std hide-on-export" value="3.2 ± 0.1"><div class="table-static" id="spec1_std">3.2 ± 0.1</div></td>
-                            <td><input type="number" class="spec-max hide-on-export" value="3.3" step="0.1"><div class="table-static" id="spec1_max">3.3</div></td>
-                            <td><input type="number" class="spec-min hide-on-export" value="3.1" step="0.1"><div class="table-static" id="spec1_min">3.1</div></td>
-                            <td><input type="number" class="spec-n1 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n1">3.2</div></td>
-                            <td><input type="number" class="spec-n2 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n2">3.2</div></td>
-                            <td><input type="number" class="spec-n3 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n3">3.2</div></td>
-                            <td><input type="number" class="spec-n4 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n4">3.2</div></td>
-                            <td><input type="number" class="spec-n5 hide-on-export" value="3.2" step="0.1"><div class="table-static" id="spec1_n5">3.2</div></td>
+                            <td><input type="text" class="spec-property" value="Dài / Length (mm)"></td>
+                            <td><input type="text" class="spec-std" value="3.2 ± 0.1"></td>
+                            <td><input type="number" class="spec-max" value="3.3" step="0.1"></td>
+                            <td><input type="number" class="spec-min" value="3.1" step="0.1"></td>
+                            <td><input type="number" class="spec-n1" value="3.2" step="0.1"></td>
+                            <td><input type="number" class="spec-n2" value="3.2" step="0.1"></td>
+                            <td><input type="number" class="spec-n3" value="3.2" step="0.1"></td>
+                            <td><input type="number" class="spec-n4" value="3.2" step="0.1"></td>
+                            <td><input type="number" class="spec-n5" value="3.2" step="0.1"></td>
                             <td>
-                                <select class="spec-conclusion hide-on-export">
+                                <select class="spec-conclusion">
                                     <option value="">--</option>
                                     <option value="OK" selected>OK</option>
                                     <option value="NG">NG</option>
                                 </select>
-                                <div class="table-static" id="spec1_conclusion">OK</div>
                             </td>
                             <td>
                                 <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
                             </td>
                         </tr>
                         <tr>
-                            <td><input type="text" class="spec-property hide-on-export" value="Rộng / Width (mm)"><div class="table-static" id="spec2_property">Rộng / Width (mm)</div></td>
-                            <td><input type="text" class="spec-std hide-on-export" value="1.6 ± 0.1"><div class="table-static" id="spec2_std">1.6 ± 0.1</div></td>
-                            <td><input type="number" class="spec-max hide-on-export" value="1.7" step="0.1"><div class="table-static" id="spec2_max">1.7</div></td>
-                            <td><input type="number" class="spec-min hide-on-export" value="1.5" step="0.1"><div class="table-static" id="spec2_min">1.5</div></td>
-                            <td><input type="number" class="spec-n1 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n1">1.6</div></td>
-                            <td><input type="number" class="spec-n2 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n2">1.6</div></td>
-                            <td><input type="number" class="spec-n3 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n3">1.6</div></td>
-                            <td><input type="number" class="spec-n4 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n4">1.6</div></td>
-                            <td><input type="number" class="spec-n5 hide-on-export" value="1.6" step="0.1"><div class="table-static" id="spec2_n5">1.6</div></td>
+                            <td><input type="text" class="spec-property" value="Rộng / Width (mm)"></td>
+                            <td><input type="text" class="spec-std" value="1.6 ± 0.1"></td>
+                            <td><input type="number" class="spec-max" value="1.7" step="0.1"></td>
+                            <td><input type="number" class="spec-min" value="1.5" step="0.1"></td>
+                            <td><input type="number" class="spec-n1" value="1.6" step="0.1"></td>
+                            <td><input type="number" class="spec-n2" value="1.6" step="0.1"></td>
+                            <td><input type="number" class="spec-n3" value="1.6" step="0.1"></td>
+                            <td><input type="number" class="spec-n4" value="1.6" step="0.1"></td>
+                            <td><input type="number" class="spec-n5" value="1.6" step="0.1"></td>
                             <td>
-                                <select class="spec-conclusion hide-on-export">
+                                <select class="spec-conclusion">
                                     <option value="">--</option>
                                     <option value="OK" selected>OK</option>
                                     <option value="NG">NG</option>
                                 </select>
-                                <div class="table-static" id="spec2_conclusion">OK</div>
                             </td>
                             <td>
                                 <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
                             </td>
                         </tr>
                         <tr>
-                            <td><input type="text" class="spec-property hide-on-export" value="Cao / Height (mm)"><div class="table-static" id="spec3_property">Cao / Height (mm)</div></td>
-                            <td><input type="text" class="spec-std hide-on-export" value="0.8 ± 0.05"><div class="table-static" id="spec3_std">0.8 ± 0.05</div></td>
-                            <td><input type="number" class="spec-max hide-on-export" value="0.85" step="0.05"><div class="table-static" id="spec3_max">0.85</div></td>
-                            <td><input type="number" class="spec-min hide-on-export" value="0.75" step="0.05"><div class="table-static" id="spec3_min">0.75</div></td>
-                            <td><input type="number" class="spec-n1 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n1">0.8</div></td>
-                            <td><input type="number" class="spec-n2 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n2">0.8</div></td>
-                            <td><input type="number" class="spec-n3 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n3">0.8</div></td>
-                            <td><input type="number" class="spec-n4 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n4">0.8</div></td>
-                            <td><input type="number" class="spec-n5 hide-on-export" value="0.8" step="0.05"><div class="table-static" id="spec3_n5">0.8</div></td>
+                            <td><input type="text" class="spec-property" value="Cao / Height (mm)"></td>
+                            <td><input type="text" class="spec-std" value="0.8 ± 0.05"></td>
+                            <td><input type="number" class="spec-max" value="0.85" step="0.05"></td>
+                            <td><input type="number" class="spec-min" value="0.75" step="0.05"></td>
+                            <td><input type="number" class="spec-n1" value="0.8" step="0.05"></td>
+                            <td><input type="number" class="spec-n2" value="0.8" step="0.05"></td>
+                            <td><input type="number" class="spec-n3" value="0.8" step="0.05"></td>
+                            <td><input type="number" class="spec-n4" value="0.8" step="0.05"></td>
+                            <td><input type="number" class="spec-n5" value="0.8" step="0.05"></td>
                             <td>
-                                <select class="spec-conclusion hide-on-export">
+                                <select class="spec-conclusion">
                                     <option value="">--</option>
                                     <option value="OK" selected>OK</option>
                                     <option value="NG">NG</option>
                                 </select>
-                                <div class="table-static" id="spec3_conclusion">OK</div>
                             </td>
                             <td>
                                 <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
                             </td>
                         </tr>
                         <tr>
-                            <td><input type="text" class="spec-property hide-on-export" value="Giá trị / Value (kΩ)"><div class="table-static" id="spec4_property">Giá trị / Value (kΩ)</div></td>
-                            <td><input type="text" class="spec-std hide-on-export" value="18 ± 5%"><div class="table-static" id="spec4_std">18 ± 5%</div></td>
-                            <td><input type="number" class="spec-max hide-on-export" value="18.9" step="0.1"><div class="table-static" id="spec4_max">18.9</div></td>
-                            <td><input type="number" class="spec-min hide-on-export" value="17.1" step="0.1"><div class="table-static" id="spec4_min">17.1</div></td>
-                            <td><input type="number" class="spec-n1 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n1">18.0</div></td>
-                            <td><input type="number" class="spec-n2 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n2">18.0</div></td>
-                            <td><input type="number" class="spec-n3 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n3">18.0</div></td>
-                            <td><input type="number" class="spec-n4 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n4">18.0</div></td>
-                            <td><input type="number" class="spec-n5 hide-on-export" value="18.0" step="0.1"><div class="table-static" id="spec4_n5">18.0</div></td>
+                            <td><input type="text" class="spec-property" value="Giá trị / Value (kΩ)"></td>
+                            <td><input type="text" class="spec-std" value="18 ± 5%"></td>
+                            <td><input type="number" class="spec-max" value="18.9" step="0.1"></td>
+                            <td><input type="number" class="spec-min" value="17.1" step="0.1"></td>
+                            <td><input type="number" class="spec-n1" value="18.0" step="0.1"></td>
+                            <td><input type="number" class="spec-n2" value="18.0" step="0.1"></td>
+                            <td><input type="number" class="spec-n3" value="18.0" step="0.1"></td>
+                            <td><input type="number" class="spec-n4" value="18.0" step="0.1"></td>
+                            <td><input type="number" class="spec-n5" value="18.0" step="0.1"></td>
                             <td>
-                                <select class="spec-conclusion hide-on-export">
+                                <select class="spec-conclusion">
                                     <option value="">--</option>
                                     <option value="OK" selected>OK</option>
                                     <option value="NG">NG</option>
                                 </select>
-                                <div class="table-static" id="spec4_conclusion">OK</div>
                             </td>
                             <td>
                                 <button class="btn-remove-row" onclick="removeSpecRow(this)" disabled>×</button>
@@ -1168,19 +1118,18 @@
             <h3>📌 KẾT LUẬN / CONCLUSION</h3>
             <div class="conclusion-box">
                 <div class="conclusion-option">
-                    <input type="radio" name="final_conclusion" id="acc" value="ACC" checked class="hide-on-export">
+                    <input type="radio" name="final_conclusion" id="acc" value="ACC" checked>
                     <label for="acc">ACC (Đạt / Accepted)</label>
                 </div>
                 <div class="conclusion-option">
-                    <input type="radio" name="final_conclusion" id="rej" value="REJ" class="hide-on-export">
+                    <input type="radio" name="final_conclusion" id="rej" value="REJ">
                     <label for="rej">REJ (Không đạt / Rejected)</label>
                 </div>
                 <div class="conclusion-option">
-                    <input type="radio" name="final_conclusion" id="concession" value="CONCESSION" class="hide-on-export">
+                    <input type="radio" name="final_conclusion" id="concession" value="CONCESSION">
                     <label for="concession">CONCESSION (Chấp thuận / Concession)</label>
                 </div>
             </div>
-            <div class="static-value" id="final_conclusion_static">ACC (Đạt / Accepted)</div>
         </div>
         
         <!-- 6. CHỮ KÝ -->
@@ -1192,8 +1141,7 @@
                 <div class="signature-box">
                     <h4><i class="fas fa-pen"></i> Người kiểm tra / Inspector</h4>
                     
-                    <input type="text" class="signature-name hide-on-export" id="inspector-name" placeholder="Họ tên người kiểm tra" value="Nguyễn Thị Thanh Mỹ">
-                    <div class="static-value" id="inspector-name-static">Nguyễn Thị Thanh Mỹ</div>
+                    <input type="text" class="signature-name" id="inspector-name" placeholder="Họ tên người kiểm tra" value="Nguyễn Thị Thanh Mỹ">
                     
                     <div class="signature-canvas-container">
                         <canvas id="inspector-signature-canvas" class="signature-canvas" width="400" height="120"></canvas>
@@ -1217,15 +1165,13 @@
                     </div>
                     
                     <input type="hidden" id="inspector-signature-data">
-                    <div class="static-value" id="inspector-signature-static" style="height:100px; display:none;"></div>
                 </div>
                 
                 <!-- Chữ ký người xem xét -->
                 <div class="signature-box">
                     <h4><i class="fas fa-pen"></i> Người xem xét / Reviewer</h4>
                     
-                    <input type="text" class="signature-name hide-on-export" id="reviewer-name" placeholder="Họ tên người xem xét" value="Trà Thị Tuyết Trang">
-                    <div class="static-value" id="reviewer-name-static">Trà Thị Tuyết Trang</div>
+                    <input type="text" class="signature-name" id="reviewer-name" placeholder="Họ tên người xem xét" value="Trà Thị Tuyết Trang">
                     
                     <div class="signature-canvas-container">
                         <canvas id="reviewer-signature-canvas" class="signature-canvas" width="400" height="120"></canvas>
@@ -1249,19 +1195,21 @@
                     </div>
                     
                     <input type="hidden" id="reviewer-signature-data">
-                    <div class="static-value" id="reviewer-signature-static" style="height:100px; display:none;"></div>
                 </div>
             </div>
         </div>
         
-        <!-- NÚT XUẤT PDF -->
-        <div class="button-group">
-            <button class="btn btn-pdf" onclick="exportToPDF()">
-                <i class="fas fa-file-pdf"></i> XUẤT PDF / EXPORT PDF
+        <!-- THÊM NÚT EXPORT HTML Ở ĐÂY -->
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="export-btn" onclick="exportHTML()">
+                <i class="fas fa-download"></i> XUẤT FILE HTML
             </button>
-            <button class="btn btn-reset" onclick="resetForm()">
-                <i class="fas fa-undo-alt"></i> RESET
-            </button>
+            <div class="note-box">
+                <strong>🖨️ HƯỚNG DẪN IN PDF:</strong><br>
+                1. Nhấn nút trên để tải file HTML<br>
+                2. Mở file vừa tải trong trình duyệt<br>
+                3. Nhấn Ctrl + P để in và chọn "Lưu dưới dạng PDF"
+            </div>
         </div>
         
         <div class="status-bar" id="status-bar">
@@ -1270,6 +1218,7 @@
     </div>
 
     <script>
+        // GIỮ NGUYÊN TOÀN BỘ JAVASCRIPT CŨ CỦA BẠN
         // Biến lưu trữ chữ ký
         let signatures = {
             inspector: null,
@@ -1591,22 +1540,21 @@
             
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
-                <td><input type="text" class="spec-property hide-on-export" value="Đặc tính mới"><div class="table-static" id="spec_new_property">Đặc tính mới</div></td>
-                <td><input type="text" class="spec-std hide-on-export" value=""><div class="table-static" id="spec_new_std"></div></td>
-                <td><input type="number" class="spec-max hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_max"></div></td>
-                <td><input type="number" class="spec-min hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_min"></div></td>
-                <td><input type="number" class="spec-n1 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n1"></div></td>
-                <td><input type="number" class="spec-n2 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n2"></div></td>
-                <td><input type="number" class="spec-n3 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n3"></div></td>
-                <td><input type="number" class="spec-n4 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n4"></div></td>
-                <td><input type="number" class="spec-n5 hide-on-export" value="" step="0.1"><div class="table-static" id="spec_new_n5"></div></td>
+                <td><input type="text" class="spec-property" value="Đặc tính mới"></td>
+                <td><input type="text" class="spec-std" value=""></td>
+                <td><input type="number" class="spec-max" value="" step="0.1"></td>
+                <td><input type="number" class="spec-min" value="" step="0.1"></td>
+                <td><input type="number" class="spec-n1" value="" step="0.1"></td>
+                <td><input type="number" class="spec-n2" value="" step="0.1"></td>
+                <td><input type="number" class="spec-n3" value="" step="0.1"></td>
+                <td><input type="number" class="spec-n4" value="" step="0.1"></td>
+                <td><input type="number" class="spec-n5" value="" step="0.1"></td>
                 <td>
-                    <select class="spec-conclusion hide-on-export">
+                    <select class="spec-conclusion">
                         <option value="">--</option>
                         <option value="OK">OK</option>
                         <option value="NG">NG</option>
                     </select>
-                    <div class="table-static" id="spec_new_conclusion"></div>
                 </td>
                 <td>
                     <button class="btn-remove-row" onclick="removeSpecRow(this)">×</button>
@@ -1646,107 +1594,52 @@
         function updateStatus(message) {
             document.getElementById('status-bar').innerHTML = `<span>✅</span> ${message}`;
         }
-        
-        // HÀM XUẤT PDF
-        function exportToPDF() {
-            // Cập nhật thông tin chung
-            document.getElementById('ma_vat_tu_static').textContent = document.getElementById('ma_vat_tu').value;
-            document.getElementById('nha_cung_cap_static').textContent = document.getElementById('nha_cung_cap').value;
-            document.getElementById('nha_san_xuat_static').textContent = document.getElementById('nha_san_xuat').value;
-            document.getElementById('so_luong_static').textContent = document.getElementById('so_luong').value;
+
+        // THÊM HÀM EXPORT HTML
+        function exportHTML() {
+            // Lấy nội dung container
+            const container = document.querySelector('.container').cloneNode(true);
             
-            const rohsSelect = document.getElementById('rohs');
-            document.getElementById('rohs_static').textContent = rohsSelect.options[rohsSelect.selectedIndex].text;
+            // Xóa các nút không cần thiết
+            container.querySelectorAll('.btn-add-row, .btn-remove-row, .btn-signature, .image-upload, .signature-actions, .button-group, .remove-image, .export-btn, .note-box').forEach(el => el.remove());
             
-            document.getElementById('ngay_kiem_tra_static').textContent = document.getElementById('ngay_kiem_tra').value;
-            document.getElementById('ngay_niem_phong_static').textContent = document.getElementById('ngay_niem_phong').value;
-            document.getElementById('date_code_static').textContent = document.getElementById('date_code').value;
-            document.getElementById('uid_static').textContent = document.getElementById('uid').value;
-            document.getElementById('so_lo_static').textContent = document.getElementById('so_lo').value;
+            // Lấy CSS
+            const styles = document.querySelector('style').innerHTML;
             
-            // Cập nhật bảng kiểm tra
-            document.getElementById('p1_judge_1_static').textContent = document.getElementById('p1_judge_1').value;
-            document.getElementById('p1_method_1_static').textContent = document.getElementById('p1_method_1').value;
-            document.getElementById('p1_conclusion_1_static').textContent = document.getElementById('p1_conclusion_1').value;
+            // Tạo HTML hoàn chỉnh
+            const html = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÁO CÁO KIỂM TRA VẬT TƯ ĐẦU VÀO</title>
+    <style>
+        ${styles}
+        /* Thêm CSS cho in ấn */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 10px; }
+            th { background: #1a237e !important; color: white !important; }
+        }
+    </style>
+</head>
+<body>
+    ${container.outerHTML}
+</body>
+</html>`;
             
-            document.getElementById('p1_judge_2_static').textContent = document.getElementById('p1_judge_2').value;
-            document.getElementById('p1_method_2_static').textContent = document.getElementById('p1_method_2').value;
-            document.getElementById('p1_conclusion_2_static').textContent = document.getElementById('p1_conclusion_2').value;
+            // Tạo blob và tải xuống
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'IQC_Report.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
             
-            document.getElementById('p1_judge_3_static').textContent = document.getElementById('p1_judge_3').value;
-            document.getElementById('p1_method_3_static').textContent = document.getElementById('p1_method_3').value;
-            document.getElementById('p1_conclusion_3_static').textContent = document.getElementById('p1_conclusion_3').value;
-            
-            document.getElementById('p2_judge_1_static').textContent = document.getElementById('p2_judge_1').value;
-            document.getElementById('p2_method_1_static').textContent = document.getElementById('p2_method_1').value;
-            document.getElementById('p2_conclusion_1_static').textContent = document.getElementById('p2_conclusion_1').value;
-            
-            document.getElementById('p2_judge_2_static').textContent = document.getElementById('p2_judge_2').value;
-            document.getElementById('p2_method_2_static').textContent = document.getElementById('p2_method_2').value;
-            document.getElementById('p2_conclusion_2_static').textContent = document.getElementById('p2_conclusion_2').value;
-            
-            document.getElementById('p2_judge_3_static').textContent = document.getElementById('p2_judge_3').value;
-            document.getElementById('p2_method_3_static').textContent = document.getElementById('p2_method_3').value;
-            document.getElementById('p2_conclusion_3_static').textContent = document.getElementById('p2_conclusion_3').value;
-            
-            document.getElementById('p3_judge_1_static').textContent = document.getElementById('p3_judge_1').value;
-            document.getElementById('p3_method_1_static').textContent = document.getElementById('p3_method_1').value;
-            document.getElementById('p3_conclusion_1_static').textContent = document.getElementById('p3_conclusion_1').value;
-            
-            document.getElementById('p3_judge_2_static').textContent = document.getElementById('p3_judge_2').value;
-            document.getElementById('p3_method_2_static').textContent = document.getElementById('p3_method_2').value;
-            document.getElementById('p3_conclusion_2_static').textContent = document.getElementById('p3_conclusion_2').value;
-            
-            // Cập nhật thông số kỹ thuật
-            for (let i = 1; i <= 4; i++) {
-                const row = document.querySelector(`#spec-tbody tr:nth-child(${i})`);
-                if (row) {
-                    document.getElementById(`spec${i}_property`).textContent = row.querySelector('.spec-property').value;
-                    document.getElementById(`spec${i}_std`).textContent = row.querySelector('.spec-std').value;
-                    document.getElementById(`spec${i}_max`).textContent = row.querySelector('.spec-max').value;
-                    document.getElementById(`spec${i}_min`).textContent = row.querySelector('.spec-min').value;
-                    document.getElementById(`spec${i}_n1`).textContent = row.querySelector('.spec-n1').value;
-                    document.getElementById(`spec${i}_n2`).textContent = row.querySelector('.spec-n2').value;
-                    document.getElementById(`spec${i}_n3`).textContent = row.querySelector('.spec-n3').value;
-                    document.getElementById(`spec${i}_n4`).textContent = row.querySelector('.spec-n4').value;
-                    document.getElementById(`spec${i}_n5`).textContent = row.querySelector('.spec-n5').value;
-                    
-                    const conclusionSelect = row.querySelector('.spec-conclusion');
-                    document.getElementById(`spec${i}_conclusion`).textContent = conclusionSelect.options[conclusionSelect.selectedIndex].text;
-                }
-            }
-            
-            // Kết luận
-            const kl = document.querySelector('input[name="final_conclusion"]:checked');
-            let klText = '';
-            if (kl.value === 'ACC') klText = 'ACC (Đạt / Accepted)';
-            else if (kl.value === 'REJ') klText = 'REJ (Không đạt / Rejected)';
-            else klText = 'CONCESSION (Chấp thuận / Concession)';
-            document.getElementById('final_conclusion_static').textContent = klText;
-            
-            // Tên người ký
-            document.getElementById('inspector-name-static').textContent = document.getElementById('inspector-name').value;
-            document.getElementById('reviewer-name-static').textContent = document.getElementById('reviewer-name').value;
-            
-            // Chữ ký
-            if (signatures.inspector) {
-                document.getElementById('inspector-signature-static').innerHTML = `<img src="${signatures.inspector}" style="max-width:100%; max-height:100px;">`;
-                document.getElementById('inspector-signature-static').style.display = 'block';
-            }
-            
-            if (signatures.reviewer) {
-                document.getElementById('reviewer-signature-static').innerHTML = `<img src="${signatures.reviewer}" style="max-width:100%; max-height:100px;">`;
-                document.getElementById('reviewer-signature-static').style.display = 'block';
-            }
-            
-            // In
-            window.print();
-            
-            // Ẩn chữ ký static sau khi in
-            setTimeout(() => {
-                document.getElementById('inspector-signature-static').style.display = 'none';
-                document.getElementById('reviewer-signature-static').style.display = 'none';
-            }, 1000);
+            alert('✅ Đã tải file HTML thành công!\n\nBước 1: Mở file vừa tải\nBước 2: Nhấn Ctrl + P\nBước 3: Chọn "Lưu dưới dạng PDF"');
         }
 
         // Khởi tạo
